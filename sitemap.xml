@@ -1,6 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
     <url>
-        <loc>https://offgrxd.vercel.app/</loc>
+        <loc>https://www.offgrxd.in/</loc>
+        <lastmod>2027-01-02</lastmod>
+    </url>
+    <url>
+        <loc>https://www.offgrxd.in/faq</loc>
+        <lastmod>2027-01-02</lastmod>
     </url>
 </urlset>

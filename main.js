@@ -3,28 +3,30 @@ const toggle = document.querySelector('.toggle');
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 let pausedByUser = calm;
 
-const sync = () => {
-    toggle.parentElement.classList.toggle('playing', !video.paused);
-    toggle.setAttribute('aria-label', video.paused ? 'Play video' : 'Pause video');
-};
+if (video) {
+    const sync = () => {
+        toggle.parentElement.classList.toggle('playing', !video.paused);
+        toggle.setAttribute('aria-label', video.paused ? 'Play video' : 'Pause video');
+    };
 
-video.addEventListener('play', sync);
-video.addEventListener('pause', sync);
+    video.addEventListener('play', sync);
+    video.addEventListener('pause', sync);
 
-toggle.addEventListener('click', () => {
-    pausedByUser = !video.paused;
-    if (pausedByUser) video.pause();
-    else video.play();
-});
+    toggle.addEventListener('click', () => {
+        pausedByUser = !video.paused;
+        if (pausedByUser) video.pause();
+        else video.play();
+    });
 
-// Only download and play the reel while it is on screen.
-new IntersectionObserver(
-    ([entry]) => {
-        if (!entry.isIntersecting) video.pause();
-        else if (!pausedByUser) video.play().catch(() => {});
-    },
-    { threshold: 0.35 }
-).observe(video);
+    // Only download and play the reel while it is on screen.
+    new IntersectionObserver(
+        ([entry]) => {
+            if (!entry.isIntersecting) video.pause();
+            else if (!pausedByUser) video.play().catch(() => {});
+        },
+        { threshold: 0.35 }
+    ).observe(video);
+}
 
 const strip = document.querySelector('.strip');
 

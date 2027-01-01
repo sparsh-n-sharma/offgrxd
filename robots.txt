@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://offgrxd.vercel.app/sitemap.xml
+Sitemap: https://www.offgrxd.in/sitemap.xml
