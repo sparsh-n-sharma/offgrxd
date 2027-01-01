@@ -20,6 +20,7 @@
 }
 
 :root {
+    color-scheme: only light;
     --paper: #eeebe0;
     --ink: #0a0a09;
     --red: #df0507;
@@ -326,6 +327,9 @@ button:active {
 }
 
 .logo {
+    display: block;
+    height: auto;
+    max-width: 100%;
     width: clamp(108px, 11vw, 150px);
 }
 
@@ -1057,7 +1061,10 @@ footer {
     padding: clamp(24px, 3.4vw, 56px);
 }
 
-.foot-brand img {
+.foot-brand svg {
+    display: block;
+    height: auto;
+    color: #eeebe0;
     width: min(100%, 420px);
 }
 

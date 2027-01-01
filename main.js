@@ -1,3 +1,16 @@
+// Load a failed image once more, so a dropped connection doesn't leave a broken picture.
+const retry = (img) => {
+    if (img.dataset.retried) return;
+    img.dataset.retried = 'true';
+    const src = img.getAttribute('src');
+    setTimeout(() => (img.src = `${src}?retry`), 1000);
+};
+
+document.querySelectorAll('img').forEach((img) => {
+    img.addEventListener('error', () => retry(img));
+    if (img.complete && img.getAttribute('src') && !img.naturalWidth && img.loading !== 'lazy') retry(img);
+});
+
 const video = document.querySelector('.reel video');
 const toggle = document.querySelector('.toggle');
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
