@@ -1099,6 +1099,7 @@ footer {
 }
 
 .foot-base a {
+    white-space: nowrap;
     padding-block: 8px;
 }
 
@@ -1215,6 +1216,182 @@ footer {
 
 .ask-more {
     margin-top: var(--gap);
+}
+
+/* Service pages */
+
+.page-h1 {
+    text-wrap: balance;
+}
+
+.faq-copy .page-h1 {
+    font-size: clamp(3rem, 7vw, 7rem);
+}
+
+.page-h1 span {
+    display: inline;
+}
+
+.page-foot {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px 32px;
+}
+
+.hero-side {
+    min-height: 420px;
+}
+
+.hero-side .guy {
+    height: min(94cqh, 170cqw);
+}
+
+.photo-side img {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 50% 80%;
+}
+
+.section-gap {
+    margin-top: clamp(80px, 11vw, 160px);
+}
+
+.ask + .section-gap {
+    margin-top: var(--gap);
+}
+
+.prose h2 {
+    font-size: clamp(2.25rem, 5vw, 4.5rem);
+}
+
+.prose p:not([class]) {
+    max-width: 62ch;
+    font-size: 1.1875rem;
+}
+
+.prose h2:has(+ p) {
+    margin-bottom: 14px;
+}
+
+.prose .note {
+    max-width: 90ch;
+    margin-top: 16px;
+    font-size: 1rem;
+}
+
+.parts {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: clamp(32px, 6vw, 96px);
+}
+
+.prose > p + .parts {
+    margin-top: 28px;
+}
+
+.parts > div {
+    padding-block: 22px 26px;
+    border-top: 3px solid var(--ink);
+    scroll-margin-top: 20px;
+}
+
+.parts h3 {
+    font-size: clamp(1.5rem, 2.3vw, 2.125rem);
+}
+
+.parts p:not([class]) {
+    font-size: 1.0625rem;
+
+    max-width: 54ch;
+    margin-top: 8px;
+}
+
+table {
+    width: 100%;
+    margin-top: 28px;
+    border-collapse: collapse;
+    font-size: 1.0625rem;
+    font-variant-numeric: tabular-nums;
+    text-align: left;
+}
+
+caption {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+}
+
+thead th {
+    padding: 12px 18px;
+    background: var(--ink);
+    color: var(--yellow);
+    font:
+        400 1.25rem/1.2 'Anton',
+        sans-serif;
+    text-transform: uppercase;
+}
+
+tbody th,
+td {
+    padding: 16px 18px;
+    border-bottom: 3px solid var(--ink);
+    vertical-align: top;
+}
+
+tbody th {
+    font-weight: 800;
+}
+
+.order {
+    max-width: 72ch;
+    margin-top: 24px;
+    padding-left: 1.6em;
+    font-size: 1.125rem;
+}
+
+.order li {
+    padding: 0 0 16px 0.5em;
+}
+
+.order li::marker {
+    color: var(--red);
+    font-family: 'Anton', sans-serif;
+    font-size: 1.5rem;
+}
+
+.pair {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--gap);
+}
+
+.split {
+    display: grid;
+    grid-template-columns: 7fr 6fr;
+    align-items: center;
+    gap: 32px clamp(32px, 5vw, 80px);
+}
+
+.pair img {
+    width: 100%;
+    aspect-ratio: 3 / 4;
+    object-fit: cover;
+}
+
+.svc h3 a {
+    text-decoration: none;
+}
+
+.svc h3 a::after {
+    content: '';
+    position: absolute;
+    inset: 0;
 }
 
 .ask-more .panel {
@@ -1479,7 +1656,7 @@ footer {
     }
 
     .ask-side h2 {
-        max-width: 50%;
+        max-width: 42%;
     }
 
     .ask-side .guy {
@@ -1493,6 +1670,73 @@ footer {
         left: auto;
         bottom: 6cqh;
         width: min(32cqw, 180px);
+    }
+
+    .hero-side {
+        height: 62vw;
+        min-height: 0;
+    }
+
+    .hero-side .guy {
+        right: 6cqw;
+        height: 128cqh;
+        translate: 0 30%;
+    }
+
+    .hero-side .prop,
+    .hero-side .prop:first-child {
+        right: 38cqw;
+        bottom: 10cqh;
+        width: min(52cqw, 84cqh);
+    }
+
+    .split {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .photo-side {
+        height: 78vw;
+    }
+
+    .parts {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    table,
+    tbody,
+    tr,
+    tbody th,
+    td {
+        display: block;
+    }
+
+    thead {
+        display: none;
+    }
+
+    tr {
+        padding-block: 16px;
+        border-top: 3px solid var(--ink);
+    }
+
+    tbody th,
+    td {
+        padding: 0;
+        border: 0;
+    }
+
+    tbody th {
+        margin-bottom: 6px;
+        font-size: 1.1875rem;
+    }
+
+    td + td {
+        margin-top: 6px;
+    }
+
+    td::before {
+        content: attr(data-label) ': ';
+        font-weight: 800;
     }
 
     .rasa-grid {
@@ -1629,6 +1873,11 @@ footer {
 }
 
 @media (max-width: 349px) {
+    .ask-side h2 {
+        max-width: 46%;
+        font-size: 2.125rem;
+    }
+
     .ask-side .prop {
         width: 26cqw;
     }

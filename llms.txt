@@ -1,6 +1,6 @@
 # OFFGRXD
 
-> OFFGRXD (said "off grid") is a creative, marketing and technology agency in India, founded by Sparsh Sharma. One team handles branding, photo and video, social media, ads, websites, apps and business software for cafes, restaurants and small businesses.
+> OFFGRXD (said "off grid") is a creative, marketing and technology agency based in Bengaluru, India, founded by Sparsh Sharma. It works with clients across India and internationally. One team handles branding, photo and video, social media, ads, websites, apps and business software for cafes, restaurants and small businesses.
 
 ## Services
 
@@ -12,6 +12,11 @@
 ## Pages
 
 - [Home](https://www.offgrxd.in/): services, work and contact details
+- [Website design](https://www.offgrxd.in/website-design): which type of website a small business needs
+- [Marketing](https://www.offgrxd.in/marketing): social media, ads, campaigns, photo and video
+- [Branding](https://www.offgrxd.in/branding): what branding includes, and logo or full branding
+- [Cafe and restaurant marketing](https://www.offgrxd.in/cafe-restaurant-marketing): branding, content, websites, QR menus and POS for food businesses
+- [Website cost in India](https://www.offgrxd.in/website-cost-india): published prices from five Indian companies, compared in January 2027
 - [FAQ](https://www.offgrxd.in/faq): who we work with, cost, and how to start
 
 ## Contact
