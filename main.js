@@ -34,3 +34,63 @@ document.querySelectorAll('.arrows button').forEach((button) => {
         strip.scrollBy({ left: step * Number(button.dataset.dir), behavior: calm ? 'auto' : 'smooth' });
     });
 });
+
+// Hand-inked borders: four separate pen strokes per panel, each with its own wobble, weight and overshoot.
+const OUTSET = 8;
+
+const randomFrom = (seed) => () => {
+    seed = (seed + 0x6d2b79f5) | 0;
+    let t = Math.imul(seed ^ (seed >>> 15), 1 | seed);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+};
+
+const smooth = (points) =>
+    points
+        .slice(1)
+        .map((p, i) => {
+            const [a, b, c] = [points[i - 1] ?? points[i], points[i], points[i + 2] ?? p];
+            const handles = [b[0] + (p[0] - a[0]) / 6, b[1] + (p[1] - a[1]) / 6, p[0] - (c[0] - b[0]) / 6, p[1] - (c[1] - b[1]) / 6];
+            return `C${[...handles, ...p].map((n) => n.toFixed(1)).join(' ')}`;
+        })
+        .join('');
+
+// One stroke along the x axis. y = 0 is the panel edge and positive y points inside the panel.
+const stroke = (length, random) => {
+    const start = -2 - random() * 5;
+    const end = length + 2 + random() * 5;
+    const steps = Math.max(3, Math.round(length / 75));
+    const top = [];
+    const bottom = [];
+    for (let i = 0; i <= steps; i++) {
+        const tip = i === 0 || i === steps;
+        const x = start + ((end - start) * (i + (tip ? 0 : (random() - 0.5) * 0.5))) / steps;
+        const middle = -1 + random() * 3;
+        const weight = tip ? 1.1 + random() : 2.1 + random() * 1.5;
+        top.push([x, Math.min(middle - weight, -0.3)]);
+        bottom.unshift([x, Math.max(middle + weight, 1)]);
+    }
+    return `M${top[0].join(' ')}${smooth(top)}L${bottom[0].join(' ')}${smooth(bottom)}Z`;
+};
+
+const inkFrame = (w, h, seed) => {
+    const random = randomFrom(seed * 7919);
+    const sides = [
+        [w, `translate(0 0)`],
+        [h, `translate(${w} 0) rotate(90)`],
+        [w, `translate(${w} ${h}) rotate(180)`],
+        [h, `translate(0 ${h}) rotate(-90)`]
+    ];
+    const paths = sides.map(([length, transform]) => `<path transform="${transform}" d="${stroke(length, random)}"/>`).join('');
+    const [W, H] = [w + OUTSET * 2, h + OUTSET * 2];
+    const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="${-OUTSET} ${-OUTSET} ${W} ${H}" fill="#0a0a09">${paths}</svg>`;
+    return `url("data:image/svg+xml,${encodeURIComponent(svg)}")`;
+};
+
+const panels = [...document.querySelectorAll('.panel, .frame')];
+const resized = new ResizeObserver((entries) => {
+    for (const { target } of entries) {
+        target.style.setProperty('--frame', inkFrame(target.offsetWidth, target.offsetHeight, panels.indexOf(target) + 1));
+    }
+});
+panels.forEach((panel) => resized.observe(panel, { box: 'border-box' }));
