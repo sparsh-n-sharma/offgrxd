@@ -142,6 +142,7 @@
 }
 
 html {
+    scroll-padding-top: 76px;
     scroll-behavior: smooth;
     scrollbar-color: var(--ink) var(--paper);
     -webkit-text-size-adjust: 100%;
@@ -315,11 +316,30 @@ button:active {
 /* Header */
 
 .top {
+    position: sticky;
+    top: 0;
+    z-index: 20;
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 20px;
     height: 76px;
+}
+
+/* Full-width backing, shown only once the page has scrolled so the hero artwork can overlap the header */
+.top::before {
+    content: '';
+    position: fixed;
+    inset: 0 0 auto;
+    z-index: -1;
+    height: inherit;
+    border-bottom: 3px solid var(--ink);
+    background: var(--paper);
+    opacity: 0;
+}
+
+.top.stuck::before {
+    opacity: 1;
 }
 
 .top > a {
@@ -957,10 +977,31 @@ figcaption {
     object-fit: cover;
 }
 
+.reel video {
+    cursor: pointer;
+}
+
 .toggle {
     position: absolute;
-    right: 0;
-    bottom: 0;
+    inset: 0;
+    width: 76px;
+    height: 76px;
+    margin: auto;
+    border-radius: 50%;
+    transition:
+        opacity 200ms ease,
+        transform 160ms var(--ease-out);
+}
+
+.toggle .icon {
+    width: 32px;
+    height: 32px;
+}
+
+/* Once playing, the button steps aside so it doesn't cover the captions */
+.playing .toggle:not(:focus-visible) {
+    opacity: 0;
+    transition-delay: 1s, 0s;
 }
 
 .i-pause,
@@ -1415,6 +1456,11 @@ tbody th {
 }
 
 @media (hover: hover) and (pointer: fine) {
+    .playing:hover .toggle:not(:focus-visible) {
+        opacity: 1;
+        transition-delay: 0s;
+    }
+
     .top nav a:hover,
     .foot a:hover {
         text-decoration-color: var(--red);
@@ -1880,6 +1926,15 @@ tbody th {
 }
 
 @media (max-width: 349px) {
+    .top {
+        gap: 14px;
+    }
+
+    .top nav {
+        gap: 11px;
+        font-size: 0.875rem;
+    }
+
     .ask-side h2 {
         max-width: 46%;
         font-size: 2.125rem;

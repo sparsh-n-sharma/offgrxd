@@ -25,21 +25,59 @@ if (video) {
     video.addEventListener('play', sync);
     video.addEventListener('pause', sync);
 
-    toggle.addEventListener('click', () => {
+    const flip = () => {
         pausedByUser = !video.paused;
         if (pausedByUser) video.pause();
         else video.play();
-    });
+    };
 
-    // Only download and play the reel while it is on screen.
+    toggle.addEventListener('click', flip);
+    video.addEventListener('click', flip);
+
+    let onScreen = false;
+    const start = () => {
+        if (onScreen && !pausedByUser) return video.play().catch(() => {});
+    };
+
+    // iPhones in Low Power Mode refuse autoplay until the visitor taps, so the first tap unlocks the reel.
+    const unlock = (event) => {
+        if (pausedByUser || !video.paused || event.target.closest('.reel .frame, a')) return;
+        video.play().then(
+            () => {
+                if (!onScreen) video.pause();
+                document.removeEventListener('click', unlock);
+            },
+            () => {}
+        );
+    };
+    document.addEventListener('click', unlock);
+
+    // Download the reel shortly before it scrolls into view, and play it only while it is on screen.
+    const near = new IntersectionObserver(
+        ([entry]) => {
+            if (!entry.isIntersecting) return;
+            video.preload = 'auto';
+            near.disconnect();
+        },
+        { rootMargin: '800px 0px' }
+    );
+    near.observe(video);
+
     new IntersectionObserver(
         ([entry]) => {
-            if (!entry.isIntersecting) video.pause();
-            else if (!pausedByUser) video.play().catch(() => {});
+            onScreen = entry.isIntersecting;
+            if (onScreen) start();
+            else video.pause();
         },
         { threshold: 0.35 }
     ).observe(video);
 }
+
+// The header stays on screen and gets a solid background once the page scrolls.
+const edge = document.createElement('div');
+edge.style.cssText = 'position:absolute;top:0;height:8px;width:1px';
+document.body.prepend(edge);
+new IntersectionObserver(([entry]) => document.querySelector('.top').classList.toggle('stuck', !entry.isIntersecting)).observe(edge);
 
 const strip = document.querySelector('.strip');
 
