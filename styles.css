@@ -500,16 +500,77 @@ h1 span {
     min-height: 200px;
     padding: clamp(14px, 2vw, 28px);
     font:
-        400 clamp(2rem, 7.4vw, 7rem) / 1.05 'Anton',
+        400 clamp(2rem, min(6.6vw, 10dvh), 7rem) / 1.05 'Anton',
         sans-serif;
     text-transform: uppercase;
 }
 
 .tile em {
     font:
-        italic 500 clamp(1.125rem, 2.2vw, 2rem) / 1.2 'Gelasio',
+        italic 500 clamp(1.125rem, min(2.2vw, 3.3dvh), 2rem) / 1.2 'Gelasio',
         serif;
     text-transform: none;
+}
+
+.tile {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+}
+
+/* One guy and his mess per tile, both standing on the bottom edge. Sized from the tile itself */
+.art {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    container-type: size;
+}
+
+.art img {
+    position: absolute;
+    max-width: none;
+}
+
+.guy {
+    right: 3cqw;
+    bottom: 0;
+    width: auto;
+    height: min(116cqh, 100cqw);
+    translate: 0 26%;
+}
+
+.prop {
+    right: 24cqw;
+    bottom: 0;
+    width: min(46cqw, 68cqh);
+    height: auto;
+    translate: 0 10%;
+    rotate: -3deg;
+}
+
+.t2 .prop {
+    width: min(46cqw, 62cqh);
+    translate: 0 27%;
+    rotate: 4deg;
+}
+
+.t3 .prop {
+    bottom: 7cqh;
+    width: min(48cqw, 84cqh);
+    translate: none;
+    rotate: 0deg;
+}
+
+.t4 .guy {
+    height: min(88cqh, 58cqw);
+    translate: 0 3%;
+}
+
+.t4 .prop {
+    right: 25cqw;
+    width: min(50cqw, 76cqh);
+    translate: 0 14%;
+    rotate: 0deg;
 }
 
 .t1 {
@@ -1166,11 +1227,32 @@ footer {
         justify-content: center;
         min-height: 0;
         padding: 6px 16px;
-        font-size: clamp(2.25rem, 7.2dvh, 17vw);
+        font-size: clamp(1.9rem, 4.9dvh, 11vw);
     }
 
     .tiles {
         grid-template: repeat(4, 1fr) / minmax(0, 1fr);
+    }
+
+    .guy {
+        right: 2cqw;
+    }
+
+    .t1 .prop {
+        translate: 0 30%;
+    }
+
+    .prop,
+    .t2 .prop,
+    .t3 .prop,
+    .t4 .prop {
+        right: 14cqw;
+        width: 27cqw;
+    }
+
+    .t3 .prop {
+        bottom: 12cqh;
+        width: 34cqw;
     }
 
     .t1 {
@@ -1374,7 +1456,42 @@ footer {
 }
 
 @media (max-width: 349px) {
+    .tile em {
+        font-size: 1rem;
+    }
+
+    .t3 .prop {
+        width: 29cqw;
+    }
+
     .foot {
         grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+/* Upright tablets have tall tiles, so words and artwork grow to fill them */
+@media (min-width: 768px) and (max-width: 1023px) and (orientation: portrait) {
+    .tile {
+        font-size: 8.4vw;
+    }
+
+    .tile em {
+        font-size: 1.75rem;
+    }
+
+    .guy {
+        height: min(122cqw, 92cqh);
+    }
+
+    .t4 .guy {
+        height: 92cqw;
+    }
+
+    .prop,
+    .t2 .prop,
+    .t3 .prop,
+    .t4 .prop {
+        right: 34cqw;
+        width: 54cqw;
     }
 }
