@@ -4,6 +4,17 @@
     "trailingSlash": false,
     "redirects": [
         {
+            "source": "/",
+            "has": [
+                {
+                    "type": "host",
+                    "value": "offgrxd.vercel.app"
+                }
+            ],
+            "destination": "https://www.offgrxd.in/",
+            "permanent": true
+        },
+        {
             "source": "/:path*",
             "has": [
                 {
