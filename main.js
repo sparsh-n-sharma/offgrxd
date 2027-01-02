@@ -93,6 +93,11 @@ edge.style.cssText = 'position:absolute;top:0;height:8px;width:1px';
 document.body.prepend(edge);
 new IntersectionObserver(([entry]) => document.querySelector('.top').classList.toggle('stuck', !entry.isIntersecting)).observe(edge);
 
+const goHome = document.querySelector('.go-home');
+if (goHome) {
+    new IntersectionObserver(([entry]) => goHome.classList.toggle('aside', entry.isIntersecting)).observe(document.querySelector('.foot-base'));
+}
+
 const strip = document.querySelector('.strip');
 
 document.querySelectorAll('.arrows button').forEach((button) => {

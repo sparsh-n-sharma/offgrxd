@@ -365,6 +365,43 @@ button:active {
     transition: text-decoration-color 160ms ease;
 }
 
+/* Floating home button: appears once the page scrolls, steps aside for the "Back to top" link */
+.go-home {
+    position: fixed;
+    right: max(16px, env(safe-area-inset-right));
+    bottom: calc(16px + env(safe-area-inset-bottom));
+    z-index: 15;
+    display: grid;
+    place-items: center;
+    width: 56px;
+    height: 56px;
+    border: 3px solid var(--ink);
+    border-radius: 50%;
+    background: var(--yellow);
+    color: var(--ink);
+    box-shadow: 0 0 0 3px var(--paper);
+    opacity: 0;
+    visibility: hidden;
+    transition:
+        opacity 200ms ease,
+        visibility 200ms,
+        transform 160ms var(--ease-out);
+}
+
+.go-home .icon {
+    width: 24px;
+    height: 24px;
+}
+
+.top.stuck + .go-home:not(.aside) {
+    opacity: 1;
+    visibility: visible;
+}
+
+.go-home:active {
+    transform: scale(0.95);
+}
+
 /* Hero */
 
 .hero {
