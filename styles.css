@@ -142,7 +142,6 @@
 }
 
 html {
-    scroll-padding-top: 76px;
     scroll-behavior: smooth;
     scrollbar-color: var(--ink) var(--paper);
     -webkit-text-size-adjust: 100%;
@@ -316,30 +315,11 @@ button:active {
 /* Header */
 
 .top {
-    position: sticky;
-    top: 0;
-    z-index: 20;
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 20px;
     height: 76px;
-}
-
-/* Full-width backing, shown only once the page has scrolled so the hero artwork can overlap the header */
-.top::before {
-    content: '';
-    position: fixed;
-    inset: 0 0 auto;
-    z-index: -1;
-    height: inherit;
-    border-bottom: 3px solid var(--ink);
-    background: var(--paper);
-    opacity: 0;
-}
-
-.top.stuck::before {
-    opacity: 1;
 }
 
 .top > a {
@@ -365,7 +345,7 @@ button:active {
     transition: text-decoration-color 160ms ease;
 }
 
-/* Floating home button: appears once the page scrolls, steps aside for the "Back to top" link */
+/* Floating home button: appears once the header scrolls away, steps aside for the "Back to top" link */
 .go-home {
     position: fixed;
     right: max(16px, env(safe-area-inset-right));
@@ -393,7 +373,7 @@ button:active {
     height: 24px;
 }
 
-.top.stuck + .go-home:not(.aside) {
+.go-home.show {
     opacity: 1;
     visibility: visible;
 }

@@ -87,15 +87,15 @@ if (video) {
     ).observe(video);
 }
 
-// The header stays on screen and gets a solid background once the page scrolls.
-const edge = document.createElement('div');
-edge.style.cssText = 'position:absolute;top:0;height:8px;width:1px';
-document.body.prepend(edge);
-new IntersectionObserver(([entry]) => document.querySelector('.top').classList.toggle('stuck', !entry.isIntersecting)).observe(edge);
-
+// The home button shows only while neither the header nor the "Back to top" link is on screen.
 const goHome = document.querySelector('.go-home');
 if (goHome) {
-    new IntersectionObserver(([entry]) => goHome.classList.toggle('aside', entry.isIntersecting)).observe(document.querySelector('.foot-base'));
+    const visible = new Set();
+    const ends = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => (entry.isIntersecting ? visible.add(entry.target) : visible.delete(entry.target)));
+        goHome.classList.toggle('show', !visible.size);
+    });
+    document.querySelectorAll('.top, .foot-base').forEach((end) => ends.observe(end));
 }
 
 const strip = document.querySelector('.strip');
