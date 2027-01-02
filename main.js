@@ -31,6 +31,16 @@ if (video) {
         else video.play();
     };
 
+    const sound = document.querySelector('.sound');
+    video.addEventListener('volumechange', () => {
+        sound.parentElement.classList.toggle('loud', !video.muted);
+        sound.setAttribute('aria-label', video.muted ? 'Turn sound on' : 'Turn sound off');
+    });
+    sound.addEventListener('click', () => {
+        video.muted = !video.muted;
+        if (!video.muted && video.paused) flip();
+    });
+
     toggle.addEventListener('click', flip);
     video.addEventListener('click', flip);
 
@@ -67,7 +77,11 @@ if (video) {
         ([entry]) => {
             onScreen = entry.isIntersecting;
             if (onScreen) start();
-            else video.pause();
+            else {
+                // Phones only let a muted video restart by itself, so sound resets once the reel is off screen.
+                video.pause();
+                video.muted = true;
+            }
         },
         { threshold: 0.35 }
     ).observe(video);

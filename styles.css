@@ -1004,11 +1004,28 @@ figcaption {
     transition-delay: 1s, 0s;
 }
 
+.sound {
+    position: absolute;
+    right: 12px;
+    bottom: 12px;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+}
+
+.sound .icon {
+    width: 20px;
+    height: 20px;
+}
+
+.i-on,
+.loud .i-off,
 .i-pause,
 .playing .i-play {
     display: none;
 }
 
+.loud .i-on,
 .playing .i-pause {
     display: block;
 }
